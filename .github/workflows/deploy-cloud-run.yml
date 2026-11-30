@@ -1,0 +1,87 @@
+name: Deploy API to Cloud Run
+
+# Disparo manual de propósito. Nenhum recurso de GCP é criado por este
+# repositório, e o workflow não roda em push. Configure o projeto, a API do
+# Cloud Run, o Firestore e a Workload Identity Federation antes de executá-lo.
+# O passo de conferência falha com uma mensagem clara se faltar configuração.
+#
+# Secrets obrigatórios:
+#   GCP_WORKLOAD_IDENTITY_PROVIDER
+#     projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/POOL/providers/PROVIDER
+#   GCP_SERVICE_ACCOUNT
+#     github-deploy@PROJECT_ID.iam.gserviceaccount.com
+# Variable obrigatória:
+#   GCP_PROJECT_ID
+# A conta de serviço precisa de roles/run.admin e roles/iam.serviceAccountUser
+# no projeto, além de permissão para enviar builds (roles/cloudbuild.builds.editor
+# e roles/artifactregistry.writer, ou o papel que o Cloud Run source deploy
+# pedir na primeira execução). O serviço sobe com min-instances=0.
+
+on:
+  workflow_dispatch:
+    inputs:
+      service_name:
+        description: Nome do serviço no Cloud Run
+        default: albion-enchanting-api
+        type: string
+      region:
+        description: Região do Cloud Run
+        default: us-central1
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Conferir secrets e variables
+        env:
+          HAS_PROVIDER: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER != '' }}
+          HAS_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT != '' }}
+          HAS_PROJECT: ${{ vars.GCP_PROJECT_ID != '' }}
+        run: |
+          missing=0
+          if [ "$HAS_PROVIDER" != "true" ]; then
+            echo "Falta o secret GCP_WORKLOAD_IDENTITY_PROVIDER."
+            missing=1
+          fi
+          if [ "$HAS_ACCOUNT" != "true" ]; then
+            echo "Falta o secret GCP_SERVICE_ACCOUNT."
+            missing=1
+          fi
+          if [ "$HAS_PROJECT" != "true" ]; then
+            echo "Falta a variable GCP_PROJECT_ID."
+            missing=1
+          fi
+          if [ "$missing" -ne 0 ]; then
+            echo "Veja a seção Deploy no README. Nenhum recurso foi criado."
+            exit 1
+          fi
+
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+
+      - uses: google-github-actions/setup-gcloud@v2
+
+      - name: Publicar no Cloud Run
+        run: |
+          # O deploy por --source procura um Dockerfile na raiz do contexto.
+          cp api/Dockerfile Dockerfile
+          gcloud run deploy "${{ inputs.service_name }}" \
+            --project "${{ vars.GCP_PROJECT_ID }}" \
+            --region "${{ inputs.region }}" \
+            --source . \
+            --min-instances 0 \
+            --max-instances 2 \
+            --cpu 1 \
+            --memory 512Mi \
+            --port 8080 \
+            --allow-unauthenticated \
+            --set-env-vars "CACHE_DRIVER=firestore,FIRESTORE_COLLECTION=market_prices,GOOGLE_CLOUD_PROJECT=${{ vars.GCP_PROJECT_ID }}"

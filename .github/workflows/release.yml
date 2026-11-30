@@ -1,0 +1,92 @@
+name: Release
+
+# Roda em push na main. Não publica no npm e não cria recurso na GCP.
+#
+# 1. Se a tag v0.1.0 ainda não existe, cria o GitHub Release dessa versão
+#    a partir do CHANGELOG. O manifesto já marca 0.1.0 como versão atual.
+# 2. Se release-please-config.json ainda não tem bootstrap-sha, abre um PR
+#    que grava o SHA deste commit. Sem isso o release-please relê o histórico
+#    inteiro e propõe outra versão em cima da 0.1.0.
+# 3. Com o bootstrap-sha presente no histórico, o release-please abre o PR
+#    da próxima versão. O merge desse PR cria a tag e o GitHub Release.
+#
+# Em Settings → Actions → General, ligue
+# "Allow GitHub Actions to create and approve pull requests"
+# para o bot abrir o PR de bootstrap e os PRs de release.
+# O workflow usa o GITHUB_TOKEN. Ele não dispara outros workflows, então os
+# checks do PR de release não rodam sozinhos. Para isso, troque
+# secrets.GITHUB_TOKEN no passo do release-please por um PAT guardado no
+# secret RELEASE_PLEASE_TOKEN (contents e pull requests neste repositório).
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  release:
+    if: github.event.repository.fork == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Publicar v0.1.0 se a tag ainda não existe
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view v0.1.0 --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            echo "A release v0.1.0 já existe."
+          else
+            gh release create v0.1.0 \
+              --repo "${{ github.repository }}" \
+              --target "${{ github.sha }}" \
+              --title "v0.1.0" \
+              --notes-file CHANGELOG.md
+          fi
+
+      - id: gate
+        name: Ver se o bootstrap-sha já está fixado
+        run: |
+          sha=$(node --input-type=module -e "import fs from 'node:fs'; const c=JSON.parse(fs.readFileSync('release-please-config.json','utf8')); process.stdout.write(c['bootstrap-sha'] ?? '')")
+          if printf '%s' "$sha" | grep -Eq '^[0-9a-f]{40}$' && git cat-file -e "${sha}^{commit}" 2>/dev/null; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Abrir PR para fixar o bootstrap-sha
+        if: steps.gate.outputs.ready != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          count=$(gh pr list --repo "${{ github.repository }}" --head chore/release-please-bootstrap --state open --json number --jq 'length')
+          if [ "$count" != "0" ]; then
+            echo "Já existe um PR de bootstrap aberto."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B chore/release-please-bootstrap
+          node --input-type=module -e "import fs from 'node:fs'; const p='release-please-config.json'; const c=JSON.parse(fs.readFileSync(p,'utf8')); c['bootstrap-sha']='${{ github.sha }}'; fs.writeFileSync(p, JSON.stringify(c, null, 2) + '\n');"
+          git add release-please-config.json
+          git commit -m "chore: fixar bootstrap-sha do release-please"
+          git push --force origin HEAD:chore/release-please-bootstrap
+          gh pr create \
+            --repo "${{ github.repository }}" \
+            --base main \
+            --head chore/release-please-bootstrap \
+            --title "chore: fixar bootstrap-sha do release-please" \
+            --body "Grava o commit da v0.1.0 como bootstrap-sha para o release-please não reler o histórico dessa versão. Não muda código de produto."
+
+      - uses: googleapis/release-please-action@v4
+        if: steps.gate.outputs.ready == 'true'
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json

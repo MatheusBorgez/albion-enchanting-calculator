@@ -1,0 +1,126 @@
+:root {
+  color-scheme: dark;
+  --bg: #12151c;
+  --panel: #1c2230;
+  --line: #31384a;
+  --text: #e7e4dc;
+  --muted: #a7adba;
+  --gold: #e0b15a;
+  --good: #8fce7a;
+  --bad: #e07a7a;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+button, input, select {
+  font: inherit;
+  color: inherit;
+}
+
+button, select, input {
+  background: #10141d;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.45rem 0.6rem;
+}
+
+button {
+  cursor: pointer;
+  background: var(--gold);
+  color: #1b1408;
+  border: 0;
+  font-weight: 650;
+}
+
+button:disabled { opacity: 0.6; cursor: wait; }
+
+button.ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.wrap {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.5rem 0 3rem;
+}
+
+header h1 {
+  margin: 0 0 0.3rem;
+  font-size: 1.7rem;
+}
+
+header p, .note, .error {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.tabs { display: flex; gap: 0.5rem; margin: 1rem 0; }
+
+.tabs button[aria-selected="true"] {
+  background: var(--gold);
+  color: #1b1408;
+  border: 0;
+}
+
+form.filters, .panel {
+  display: grid;
+  gap: 0.8rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.filters {
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  align-items: end;
+}
+
+label { display: grid; gap: 0.3rem; font-size: 0.85rem; color: var(--muted); }
+
+.span-2 { grid-column: span 2; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: 0.92rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.45rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th { color: var(--muted); font-weight: 600; }
+
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.good { color: var(--good); }
+.bad { color: var(--bad); }
+
+.best { background: rgba(224, 177, 90, 0.12); }
+
+.scroll { overflow-x: auto; }
+
+details { color: var(--muted); }
+
+.error { color: var(--bad); }
+
+footer { margin-top: 2rem; font-size: 0.85rem; }
+
+@media (max-width: 720px) {
+  .span-2 { grid-column: span 1; }
+}

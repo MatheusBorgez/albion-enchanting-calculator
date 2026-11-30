@@ -1,0 +1,31 @@
+# Changelog
+
+O versionamento segue [SemVer](https://semver.org/lang/pt-BR/). As entradas novas são montadas pelo [release-please](https://github.com/googleapis/release-please) a partir de [Conventional Commits](https://www.conventionalcommits.org/) na `main`.
+
+Enquanto a versão for `0.x`:
+
+- `fix` sobe o patch (`0.1.1`)
+- `feat` sobe o minor (`0.2.0`)
+- `feat!` ou `BREAKING CHANGE` também sobe o minor, e não abre a `1.0.0`
+- a `1.0.0` é uma decisão explícita, com `release-as` no `release-please-config.json`
+
+Os pacotes do monorepo (`albion-enchanting-calculator`, `@albion/core`, `@albion/api`, `@albion/web`) compartilham o mesmo número. Nenhum deles é publicado no npm.
+
+## [0.1.0] - 2026-11-30
+
+Primeira versão pública da calculadora de lucro de crafting e encantamento.
+
+### Features
+
+- Monorepo TypeScript com `packages/core`, `api/` (Cloud Run) e `web/` (GitHub Pages).
+- Fórmula de lucro com imposto, taxa de sell order, retorno de recursos e taxa da estação, com testes.
+- Encantamento na Artifact Foundry: o item atual mais runas, almas ou relíquias vira o próximo nível.
+- API com ranking de crafts e consulta de onde vender, cache em memória, Redis ou Firestore.
+- Catálogo inicial extraído do ao-bin-dumps e preços do Albion Online Data Project.
+- `docker compose` com API, site e Redis.
+- CI de lint, typecheck, testes e build. Deploy do site no GitHub Pages. Deploy da API no Cloud Run só manual, sem criar recursos na GCP.
+
+### Documentation
+
+- README com arquitetura, fórmula, fontes das taxas e como forkear.
+- Templates de issue e de pull request, labels sugeridas e fluxo de release.
