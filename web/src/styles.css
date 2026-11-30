@@ -82,8 +82,14 @@ form.filters, .panel {
 }
 
 .filters {
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
   align-items: end;
+}
+
+.filters select,
+.filters input {
+  width: 100%;
+  min-width: 0;
 }
 
 label { display: grid; gap: 0.3rem; font-size: 0.85rem; color: var(--muted); }
@@ -111,7 +117,13 @@ th { color: var(--muted); font-weight: 600; }
 .good { color: var(--good); }
 .bad { color: var(--bad); }
 
-.best { background: rgba(224, 177, 90, 0.12); }
+.best td {
+  background: rgba(224, 177, 90, 0.28);
+}
+
+.best td:first-child {
+  box-shadow: inset 4px 0 0 var(--gold);
+}
 
 .scroll { overflow-x: auto; }
 
