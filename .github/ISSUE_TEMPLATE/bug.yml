@@ -1,0 +1,54 @@
+name: Bug
+description: Algo calculado, exibido ou publicado saiu errado.
+title: "fix: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Conte o que quebrou. Se for um número de lucro, diga a cidade, o servidor e se havia Premium ou foco.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: O que aconteceu
+      description: O resultado que você viu.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: O que você esperava
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versão
+      description: Tag, commit ou "main".
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Onde
+      options:
+        - Site
+        - API
+        - Cálculo (core)
+        - Docker
+        - CI ou release
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Como reproduzir
+      description: Servidor, cidade, Premium, foco, taxa da estação e o item.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Trecho de log ou resposta da API
+      render: text

@@ -1,0 +1,39 @@
+name: Feature
+description: Um craft, uma cidade, um filtro ou uma melhoria que ainda não existe.
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Descreva o uso. Mudança de taxa ou de receita precisa de uma fonte (wiki, patch note ou dump).
+  - type: textarea
+    id: problem
+    attributes:
+      label: Qual problema isso resolve
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposta
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas que você considerou
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options:
+        - Cálculo
+        - Catálogo de itens
+        - Preços e cache
+        - Site
+        - API
+        - Deploy ou release
+        - Outra
+    validations:
+      required: true

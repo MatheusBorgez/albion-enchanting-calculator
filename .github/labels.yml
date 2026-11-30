@@ -1,0 +1,39 @@
+# Sugestão de labels. Não são aplicadas sozinhas.
+# No GitHub: Actions → "Sync labels" → Run workflow.
+# Ou, com gh autenticado: gh label create não é necessário se o workflow rodar.
+- name: bug
+  color: "d73a4a"
+  description: Algo que não funciona como o esperado
+- name: enhancement
+  color: "a2eeef"
+  description: Ideia ou melhoria de craft, preço, site ou API
+- name: documentation
+  color: "0075ca"
+  description: README, fórmula, comentários ou templates
+- name: good first issue
+  color: "7057ff"
+  description: Escopo pequeno, bom para quem está chegando
+- name: help wanted
+  color: "008672"
+  description: Alguém de fora pode pegar
+- name: question
+  color: "d876e3"
+  description: Dúvida que ainda não é bug nem feature
+- name: dependencies
+  color: "0366d6"
+  description: Atualização de dependência
+- name: ci
+  color: "fbca04"
+  description: GitHub Actions, Docker ou release
+- name: duplicate
+  color: "cfd3d7"
+  description: Já existe outra issue igual
+- name: wontfix
+  color: "ffffff"
+  description: Fora do escopo, não será feito
+- name: "autorelease: pending"
+  color: "ededed"
+  description: Pull request de release aberto pelo release-please
+- name: "autorelease: tagged"
+  color: "0e8a16"
+  description: Release já etiquetada pelo release-please

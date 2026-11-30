@@ -1,0 +1,27 @@
+{
+  "name": "@albion/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "API do calculador de lucro de crafting do Albion Online.",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@albion/core": "0.1.0",
+    "@google-cloud/firestore": "^7.11.0",
+    "express": "^4.21.2",
+    "ioredis": "^5.8.2"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^3.2.4"
+  }
+}

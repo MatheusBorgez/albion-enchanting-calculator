@@ -1,0 +1,1427 @@
+{
+  "source": "https://github.com/ao-data/ao-bin-dumps/blob/master/items.json",
+  "formattedNames": "https://github.com/ao-data/ao-bin-dumps/blob/master/formatted/items.json",
+  "extractedOn": "2026-11-30",
+  "note": "Subset snapshot of crafting recipes, Artifact Foundry upgrade requirements, item values and localized names extracted from ao-bin-dumps. Refresh with scripts/extract-catalog.py after downloading items.json and formatted/items.json.",
+  "materials": {
+    "T4_CLOTH": {
+      "name": {
+        "en": "Fine Cloth",
+        "pt": "Tecido Fino"
+      },
+      "itemValue": 16
+    },
+    "T4_CLOTH_LEVEL1": {
+      "name": {
+        "en": "Fine Cloth .1",
+        "pt": "Tecido Fino .1"
+      },
+      "itemValue": 32
+    },
+    "T4_CLOTH_LEVEL2": {
+      "name": {
+        "en": "Fine Cloth .2",
+        "pt": "Tecido Fino .2"
+      },
+      "itemValue": 64
+    },
+    "T4_CLOTH_LEVEL3": {
+      "name": {
+        "en": "Fine Cloth .3",
+        "pt": "Tecido Fino .3"
+      },
+      "itemValue": 128
+    },
+    "T4_LEATHER": {
+      "name": {
+        "en": "Worked Leather",
+        "pt": "Couro Trabalhado"
+      },
+      "itemValue": 16
+    },
+    "T4_LEATHER_LEVEL1": {
+      "name": {
+        "en": "Worked Leather .1",
+        "pt": "Couro Trabalhado .1"
+      },
+      "itemValue": 32
+    },
+    "T4_LEATHER_LEVEL2": {
+      "name": {
+        "en": "Worked Leather .2",
+        "pt": "Couro Trabalhado .2"
+      },
+      "itemValue": 64
+    },
+    "T4_LEATHER_LEVEL3": {
+      "name": {
+        "en": "Worked Leather .3",
+        "pt": "Couro Trabalhado .3"
+      },
+      "itemValue": 128
+    },
+    "T4_METALBAR": {
+      "name": {
+        "en": "Steel Bar",
+        "pt": "Barra de Aço"
+      },
+      "itemValue": 16
+    },
+    "T4_METALBAR_LEVEL1": {
+      "name": {
+        "en": "Steel Bar .1",
+        "pt": "Barra de Aço .1"
+      },
+      "itemValue": 32
+    },
+    "T4_METALBAR_LEVEL2": {
+      "name": {
+        "en": "Steel Bar .2",
+        "pt": "Barra de Aço .2"
+      },
+      "itemValue": 64
+    },
+    "T4_METALBAR_LEVEL3": {
+      "name": {
+        "en": "Steel Bar .3",
+        "pt": "Barra de Aço .3"
+      },
+      "itemValue": 128
+    },
+    "T4_PLANKS": {
+      "name": {
+        "en": "Pine Planks",
+        "pt": "Tábuas de Pinho"
+      },
+      "itemValue": 16
+    },
+    "T4_PLANKS_LEVEL1": {
+      "name": {
+        "en": "Pine Planks .1",
+        "pt": "Tábuas de Pinho .1"
+      },
+      "itemValue": 32
+    },
+    "T4_PLANKS_LEVEL2": {
+      "name": {
+        "en": "Pine Planks .2",
+        "pt": "Tábuas de Pinho .2"
+      },
+      "itemValue": 64
+    },
+    "T4_PLANKS_LEVEL3": {
+      "name": {
+        "en": "Pine Planks .3",
+        "pt": "Tábuas de Pinho .3"
+      },
+      "itemValue": 128
+    },
+    "T4_RELIC": {
+      "name": {
+        "en": "Adept's Relic",
+        "pt": "Relíquia do Adepto"
+      },
+      "itemValue": 4
+    },
+    "T4_RUNE": {
+      "name": {
+        "en": "Adept's Rune",
+        "pt": "Runa do Adepto"
+      },
+      "itemValue": 1
+    },
+    "T4_SOUL": {
+      "name": {
+        "en": "Adept's Soul",
+        "pt": "Alma do Adepto"
+      },
+      "itemValue": 2
+    },
+    "T5_CLOTH": {
+      "name": {
+        "en": "Ornate Cloth",
+        "pt": "Tecido Ornado"
+      },
+      "itemValue": 32
+    },
+    "T5_CLOTH_LEVEL1": {
+      "name": {
+        "en": "Ornate Cloth .1",
+        "pt": "Tecido Ornado .1"
+      },
+      "itemValue": 64
+    },
+    "T5_CLOTH_LEVEL2": {
+      "name": {
+        "en": "Ornate Cloth .2",
+        "pt": "Tecido Ornado .2"
+      },
+      "itemValue": 128
+    },
+    "T5_CLOTH_LEVEL3": {
+      "name": {
+        "en": "Ornate Cloth .3",
+        "pt": "Tecido Ornado .3"
+      },
+      "itemValue": 256
+    },
+    "T5_LEATHER": {
+      "name": {
+        "en": "Cured Leather",
+        "pt": "Couro Curtido"
+      },
+      "itemValue": 32
+    },
+    "T5_LEATHER_LEVEL1": {
+      "name": {
+        "en": "Cured Leather .1",
+        "pt": "Couro Curtido .1"
+      },
+      "itemValue": 64
+    },
+    "T5_LEATHER_LEVEL2": {
+      "name": {
+        "en": "Cured Leather .2",
+        "pt": "Couro Curtido .2"
+      },
+      "itemValue": 128
+    },
+    "T5_LEATHER_LEVEL3": {
+      "name": {
+        "en": "Cured Leather .3",
+        "pt": "Couro Curtido .3"
+      },
+      "itemValue": 256
+    },
+    "T5_RELIC": {
+      "name": {
+        "en": "Expert's Relic",
+        "pt": "Relíquia do Perito"
+      },
+      "itemValue": null
+    },
+    "T5_RUNE": {
+      "name": {
+        "en": "Expert's Rune",
+        "pt": "Runa do Perito"
+      },
+      "itemValue": null
+    },
+    "T5_SOUL": {
+      "name": {
+        "en": "Expert's Soul",
+        "pt": "Alma do Perito"
+      },
+      "itemValue": null
+    }
+  },
+  "recipes": [
+    {
+      "id": "T4_BAG",
+      "tier": 4,
+      "category": "bag",
+      "slot": "bag",
+      "name": {
+        "en": "Adept's Bag",
+        "pt": "Bolsa do Adepto"
+      },
+      "variants": [
+        {
+          "enchantment": 0,
+          "focus": 858,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_CLOTH",
+              "count": 8
+            },
+            {
+              "id": "T4_LEATHER",
+              "count": 8
+            }
+          ],
+          "upgrade": null
+        },
+        {
+          "enchantment": 1,
+          "focus": 1501,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_CLOTH_LEVEL1",
+              "count": 8
+            },
+            {
+              "id": "T4_LEATHER_LEVEL1",
+              "count": 8
+            }
+          ],
+          "upgrade": {
+            "id": "T4_RUNE",
+            "count": 192
+          }
+        },
+        {
+          "enchantment": 2,
+          "focus": 2626,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_CLOTH_LEVEL2",
+              "count": 8
+            },
+            {
+              "id": "T4_LEATHER_LEVEL2",
+              "count": 8
+            }
+          ],
+          "upgrade": {
+            "id": "T4_SOUL",
+            "count": 192
+          }
+        },
+        {
+          "enchantment": 3,
+          "focus": 4596,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_CLOTH_LEVEL3",
+              "count": 8
+            },
+            {
+              "id": "T4_LEATHER_LEVEL3",
+              "count": 8
+            }
+          ],
+          "upgrade": {
+            "id": "T4_RELIC",
+            "count": 192
+          }
+        }
+      ]
+    },
+    {
+      "id": "T5_BAG",
+      "tier": 5,
+      "category": "bag",
+      "slot": "bag",
+      "name": {
+        "en": "Expert's Bag",
+        "pt": "Bolsa do Perito"
+      },
+      "variants": [
+        {
+          "enchantment": 0,
+          "focus": 1501,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T5_CLOTH",
+              "count": 8
+            },
+            {
+              "id": "T5_LEATHER",
+              "count": 8
+            }
+          ],
+          "upgrade": null
+        },
+        {
+          "enchantment": 1,
+          "focus": 2626,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T5_CLOTH_LEVEL1",
+              "count": 8
+            },
+            {
+              "id": "T5_LEATHER_LEVEL1",
+              "count": 8
+            }
+          ],
+          "upgrade": {
+            "id": "T5_RUNE",
+            "count": 192
+          }
+        },
+        {
+          "enchantment": 2,
+          "focus": 4596,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T5_CLOTH_LEVEL2",
+              "count": 8
+            },
+            {
+              "id": "T5_LEATHER_LEVEL2",
+              "count": 8
+            }
+          ],
+          "upgrade": {
+            "id": "T5_SOUL",
+            "count": 192
+          }
+        },
+        {
+          "enchantment": 3,
+          "focus": 8042,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T5_CLOTH_LEVEL3",
+              "count": 8
+            },
+            {
+              "id": "T5_LEATHER_LEVEL3",
+              "count": 8
+            }
+          ],
+          "upgrade": {
+            "id": "T5_RELIC",
+            "count": 192
+          }
+        }
+      ]
+    },
+    {
+      "id": "T4_CAPE",
+      "tier": 4,
+      "category": "cape",
+      "slot": "cape",
+      "name": {
+        "en": "Adept's Cape",
+        "pt": "Capa do Adepto"
+      },
+      "variants": [
+        {
+          "enchantment": 0,
+          "focus": 429,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_CLOTH",
+              "count": 4
+            },
+            {
+              "id": "T4_LEATHER",
+              "count": 4
+            }
+          ],
+          "upgrade": null
+        },
+        {
+          "enchantment": 1,
+          "focus": 750,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_CLOTH_LEVEL1",
+              "count": 4
+            },
+            {
+              "id": "T4_LEATHER_LEVEL1",
+              "count": 4
+            }
+          ],
+          "upgrade": {
+            "id": "T4_RUNE",
+            "count": 96
+          }
+        },
+        {
+          "enchantment": 2,
+          "focus": 1313,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_CLOTH_LEVEL2",
+              "count": 4
+            },
+            {
+              "id": "T4_LEATHER_LEVEL2",
+              "count": 4
+            }
+          ],
+          "upgrade": {
+            "id": "T4_SOUL",
+            "count": 96
+          }
+        },
+        {
+          "enchantment": 3,
+          "focus": 2298,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_CLOTH_LEVEL3",
+              "count": 4
+            },
+            {
+              "id": "T4_LEATHER_LEVEL3",
+              "count": 4
+            }
+          ],
+          "upgrade": {
+            "id": "T4_RELIC",
+            "count": 96
+          }
+        }
+      ]
+    },
+    {
+      "id": "T4_OFF_SHIELD",
+      "tier": 4,
+      "category": "offhand",
+      "slot": "offhand",
+      "name": {
+        "en": "Adept's Shield",
+        "pt": "Escudo do Adepto"
+      },
+      "variants": [
+        {
+          "enchantment": 0,
+          "focus": 429,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_PLANKS",
+              "count": 4
+            },
+            {
+              "id": "T4_METALBAR",
+              "count": 4
+            }
+          ],
+          "upgrade": null
+        },
+        {
+          "enchantment": 1,
+          "focus": 750,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_PLANKS_LEVEL1",
+              "count": 4
+            },
+            {
+              "id": "T4_METALBAR_LEVEL1",
+              "count": 4
+            }
+          ],
+          "upgrade": {
+            "id": "T4_RUNE",
+            "count": 96
+          }
+        },
+        {
+          "enchantment": 2,
+          "focus": 1313,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_PLANKS_LEVEL2",
+              "count": 4
+            },
+            {
+              "id": "T4_METALBAR_LEVEL2",
+              "count": 4
+            }
+          ],
+          "upgrade": {
+            "id": "T4_SOUL",
+            "count": 96
+          }
+        },
+        {
+          "enchantment": 3,
+          "focus": 2298,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_PLANKS_LEVEL3",
+              "count": 4
+            },
+            {
+              "id": "T4_METALBAR_LEVEL3",
+              "count": 4
+            }
+          ],
+          "upgrade": {
+            "id": "T4_RELIC",
+            "count": 96
+          }
+        }
+      ]
+    },
+    {
+      "id": "T4_ARMOR_LEATHER_SET1",
+      "tier": 4,
+      "category": "leather_armor",
+      "slot": "armor",
+      "name": {
+        "en": "Adept's Mercenary Jacket",
+        "pt": "Casaco de Mercenário do Adepto"
+      },
+      "variants": [
+        {
+          "enchantment": 0,
+          "focus": 858,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_LEATHER",
+              "count": 16
+            }
+          ],
+          "upgrade": null
+        },
+        {
+          "enchantment": 1,
+          "focus": 1501,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_LEATHER_LEVEL1",
+              "count": 16
+            }
+          ],
+          "upgrade": {
+            "id": "T4_RUNE",
+            "count": 192
+          }
+        },
+        {
+          "enchantment": 2,
+          "focus": 2626,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_LEATHER_LEVEL2",
+              "count": 16
+            }
+          ],
+          "upgrade": {
+            "id": "T4_SOUL",
+            "count": 192
+          }
+        },
+        {
+          "enchantment": 3,
+          "focus": 4596,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_LEATHER_LEVEL3",
+              "count": 16
+            }
+          ],
+          "upgrade": {
+            "id": "T4_RELIC",
+            "count": 192
+          }
+        }
+      ]
+    },
+    {
+      "id": "T4_HEAD_LEATHER_SET1",
+      "tier": 4,
+      "category": "leather_helmet",
+      "slot": "head",
+      "name": {
+        "en": "Adept's Mercenary Hood",
+        "pt": "Capuz de Mercenário do Adepto"
+      },
+      "variants": [
+        {
+          "enchantment": 0,
+          "focus": 429,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_LEATHER",
+              "count": 8
+            }
+          ],
+          "upgrade": null
+        },
+        {
+          "enchantment": 1,
+          "focus": 750,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_LEATHER_LEVEL1",
+              "count": 8
+            }
+          ],
+          "upgrade": {
+            "id": "T4_RUNE",
+            "count": 96
+          }
+        },
+        {
+          "enchantment": 2,
+          "focus": 1313,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_LEATHER_LEVEL2",
+              "count": 8
+            }
+          ],
+          "upgrade": {
+            "id": "T4_SOUL",
+            "count": 96
+          }
+        },
+        {
+          "enchantment": 3,
+          "focus": 2298,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_LEATHER_LEVEL3",
+              "count": 8
+            }
+          ],
+          "upgrade": {
+            "id": "T4_RELIC",
+            "count": 96
+          }
+        }
+      ]
+    },
+    {
+      "id": "T4_SHOES_LEATHER_SET1",
+      "tier": 4,
+      "category": "leather_shoes",
+      "slot": "shoes",
+      "name": {
+        "en": "Adept's Mercenary Shoes",
+        "pt": "Sapatos de Mercenário do Adepto"
+      },
+      "variants": [
+        {
+          "enchantment": 0,
+          "focus": 429,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_LEATHER",
+              "count": 8
+            }
+          ],
+          "upgrade": null
+        },
+        {
+          "enchantment": 1,
+          "focus": 750,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_LEATHER_LEVEL1",
+              "count": 8
+            }
+          ],
+          "upgrade": {
+            "id": "T4_RUNE",
+            "count": 96
+          }
+        },
+        {
+          "enchantment": 2,
+          "focus": 1313,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_LEATHER_LEVEL2",
+              "count": 8
+            }
+          ],
+          "upgrade": {
+            "id": "T4_SOUL",
+            "count": 96
+          }
+        },
+        {
+          "enchantment": 3,
+          "focus": 2298,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_LEATHER_LEVEL3",
+              "count": 8
+            }
+          ],
+          "upgrade": {
+            "id": "T4_RELIC",
+            "count": 96
+          }
+        }
+      ]
+    },
+    {
+      "id": "T4_ARMOR_PLATE_SET1",
+      "tier": 4,
+      "category": "plate_armor",
+      "slot": "armor",
+      "name": {
+        "en": "Adept's Soldier Armor",
+        "pt": "Armadura de Soldado do Adepto"
+      },
+      "variants": [
+        {
+          "enchantment": 0,
+          "focus": 858,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_METALBAR",
+              "count": 16
+            }
+          ],
+          "upgrade": null
+        },
+        {
+          "enchantment": 1,
+          "focus": 1501,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_METALBAR_LEVEL1",
+              "count": 16
+            }
+          ],
+          "upgrade": {
+            "id": "T4_RUNE",
+            "count": 192
+          }
+        },
+        {
+          "enchantment": 2,
+          "focus": 2626,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_METALBAR_LEVEL2",
+              "count": 16
+            }
+          ],
+          "upgrade": {
+            "id": "T4_SOUL",
+            "count": 192
+          }
+        },
+        {
+          "enchantment": 3,
+          "focus": 4596,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_METALBAR_LEVEL3",
+              "count": 16
+            }
+          ],
+          "upgrade": {
+            "id": "T4_RELIC",
+            "count": 192
+          }
+        }
+      ]
+    },
+    {
+      "id": "T4_HEAD_PLATE_SET1",
+      "tier": 4,
+      "category": "plate_helmet",
+      "slot": "head",
+      "name": {
+        "en": "Adept's Soldier Helmet",
+        "pt": "Elmo de Soldado do Adepto"
+      },
+      "variants": [
+        {
+          "enchantment": 0,
+          "focus": 429,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_METALBAR",
+              "count": 8
+            }
+          ],
+          "upgrade": null
+        },
+        {
+          "enchantment": 1,
+          "focus": 750,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_METALBAR_LEVEL1",
+              "count": 8
+            }
+          ],
+          "upgrade": {
+            "id": "T4_RUNE",
+            "count": 96
+          }
+        },
+        {
+          "enchantment": 2,
+          "focus": 1313,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_METALBAR_LEVEL2",
+              "count": 8
+            }
+          ],
+          "upgrade": {
+            "id": "T4_SOUL",
+            "count": 96
+          }
+        },
+        {
+          "enchantment": 3,
+          "focus": 2298,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_METALBAR_LEVEL3",
+              "count": 8
+            }
+          ],
+          "upgrade": {
+            "id": "T4_RELIC",
+            "count": 96
+          }
+        }
+      ]
+    },
+    {
+      "id": "T4_SHOES_PLATE_SET1",
+      "tier": 4,
+      "category": "plate_shoes",
+      "slot": "shoes",
+      "name": {
+        "en": "Adept's Soldier Boots",
+        "pt": "Botas de Soldado do Adepto"
+      },
+      "variants": [
+        {
+          "enchantment": 0,
+          "focus": 429,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_METALBAR",
+              "count": 8
+            }
+          ],
+          "upgrade": null
+        },
+        {
+          "enchantment": 1,
+          "focus": 750,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_METALBAR_LEVEL1",
+              "count": 8
+            }
+          ],
+          "upgrade": {
+            "id": "T4_RUNE",
+            "count": 96
+          }
+        },
+        {
+          "enchantment": 2,
+          "focus": 1313,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_METALBAR_LEVEL2",
+              "count": 8
+            }
+          ],
+          "upgrade": {
+            "id": "T4_SOUL",
+            "count": 96
+          }
+        },
+        {
+          "enchantment": 3,
+          "focus": 2298,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_METALBAR_LEVEL3",
+              "count": 8
+            }
+          ],
+          "upgrade": {
+            "id": "T4_RELIC",
+            "count": 96
+          }
+        }
+      ]
+    },
+    {
+      "id": "T4_ARMOR_CLOTH_SET1",
+      "tier": 4,
+      "category": "cloth_armor",
+      "slot": "armor",
+      "name": {
+        "en": "Adept's Scholar Robe",
+        "pt": "Robe de Erudito do Adepto"
+      },
+      "variants": [
+        {
+          "enchantment": 0,
+          "focus": 858,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_CLOTH",
+              "count": 16
+            }
+          ],
+          "upgrade": null
+        },
+        {
+          "enchantment": 1,
+          "focus": 1501,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_CLOTH_LEVEL1",
+              "count": 16
+            }
+          ],
+          "upgrade": {
+            "id": "T4_RUNE",
+            "count": 192
+          }
+        },
+        {
+          "enchantment": 2,
+          "focus": 2626,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_CLOTH_LEVEL2",
+              "count": 16
+            }
+          ],
+          "upgrade": {
+            "id": "T4_SOUL",
+            "count": 192
+          }
+        },
+        {
+          "enchantment": 3,
+          "focus": 4596,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_CLOTH_LEVEL3",
+              "count": 16
+            }
+          ],
+          "upgrade": {
+            "id": "T4_RELIC",
+            "count": 192
+          }
+        }
+      ]
+    },
+    {
+      "id": "T4_2H_BOW",
+      "tier": 4,
+      "category": "bow",
+      "slot": "mainhand",
+      "name": {
+        "en": "Adept's Bow",
+        "pt": "Arco do Adepto"
+      },
+      "variants": [
+        {
+          "enchantment": 0,
+          "focus": 1715,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_PLANKS",
+              "count": 32
+            }
+          ],
+          "upgrade": null
+        },
+        {
+          "enchantment": 1,
+          "focus": 3001,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_PLANKS_LEVEL1",
+              "count": 32
+            }
+          ],
+          "upgrade": {
+            "id": "T4_RUNE",
+            "count": 384
+          }
+        },
+        {
+          "enchantment": 2,
+          "focus": 5252,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_PLANKS_LEVEL2",
+              "count": 32
+            }
+          ],
+          "upgrade": {
+            "id": "T4_SOUL",
+            "count": 384
+          }
+        },
+        {
+          "enchantment": 3,
+          "focus": 9191,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_PLANKS_LEVEL3",
+              "count": 32
+            }
+          ],
+          "upgrade": {
+            "id": "T4_RELIC",
+            "count": 384
+          }
+        }
+      ]
+    },
+    {
+      "id": "T4_MAIN_SWORD",
+      "tier": 4,
+      "category": "sword",
+      "slot": "mainhand",
+      "name": {
+        "en": "Adept's Broadsword",
+        "pt": "Espada Larga do Adepto"
+      },
+      "variants": [
+        {
+          "enchantment": 0,
+          "focus": 1286,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_METALBAR",
+              "count": 16
+            },
+            {
+              "id": "T4_LEATHER",
+              "count": 8
+            }
+          ],
+          "upgrade": null
+        },
+        {
+          "enchantment": 1,
+          "focus": 2251,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_METALBAR_LEVEL1",
+              "count": 16
+            },
+            {
+              "id": "T4_LEATHER_LEVEL1",
+              "count": 8
+            }
+          ],
+          "upgrade": {
+            "id": "T4_RUNE",
+            "count": 288
+          }
+        },
+        {
+          "enchantment": 2,
+          "focus": 3939,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_METALBAR_LEVEL2",
+              "count": 16
+            },
+            {
+              "id": "T4_LEATHER_LEVEL2",
+              "count": 8
+            }
+          ],
+          "upgrade": {
+            "id": "T4_SOUL",
+            "count": 288
+          }
+        },
+        {
+          "enchantment": 3,
+          "focus": 6893,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_METALBAR_LEVEL3",
+              "count": 16
+            },
+            {
+              "id": "T4_LEATHER_LEVEL3",
+              "count": 8
+            }
+          ],
+          "upgrade": {
+            "id": "T4_RELIC",
+            "count": 288
+          }
+        }
+      ]
+    },
+    {
+      "id": "T4_MAIN_AXE",
+      "tier": 4,
+      "category": "axe",
+      "slot": "mainhand",
+      "name": {
+        "en": "Adept's Battleaxe",
+        "pt": "Machado de Guerra do Adepto"
+      },
+      "variants": [
+        {
+          "enchantment": 0,
+          "focus": 1286,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_PLANKS",
+              "count": 8
+            },
+            {
+              "id": "T4_METALBAR",
+              "count": 16
+            }
+          ],
+          "upgrade": null
+        },
+        {
+          "enchantment": 1,
+          "focus": 2251,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_PLANKS_LEVEL1",
+              "count": 8
+            },
+            {
+              "id": "T4_METALBAR_LEVEL1",
+              "count": 16
+            }
+          ],
+          "upgrade": {
+            "id": "T4_RUNE",
+            "count": 288
+          }
+        },
+        {
+          "enchantment": 2,
+          "focus": 3939,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_PLANKS_LEVEL2",
+              "count": 8
+            },
+            {
+              "id": "T4_METALBAR_LEVEL2",
+              "count": 16
+            }
+          ],
+          "upgrade": {
+            "id": "T4_SOUL",
+            "count": 288
+          }
+        },
+        {
+          "enchantment": 3,
+          "focus": 6893,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_PLANKS_LEVEL3",
+              "count": 8
+            },
+            {
+              "id": "T4_METALBAR_LEVEL3",
+              "count": 16
+            }
+          ],
+          "upgrade": {
+            "id": "T4_RELIC",
+            "count": 288
+          }
+        }
+      ]
+    },
+    {
+      "id": "T4_2H_FIRESTAFF",
+      "tier": 4,
+      "category": "firestaff",
+      "slot": "mainhand",
+      "name": {
+        "en": "Adept's Great Fire Staff",
+        "pt": "Cajado de Fogo Elevado do Adepto"
+      },
+      "variants": [
+        {
+          "enchantment": 0,
+          "focus": 1715,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_PLANKS",
+              "count": 20
+            },
+            {
+              "id": "T4_METALBAR",
+              "count": 12
+            }
+          ],
+          "upgrade": null
+        },
+        {
+          "enchantment": 1,
+          "focus": 3001,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_PLANKS_LEVEL1",
+              "count": 20
+            },
+            {
+              "id": "T4_METALBAR_LEVEL1",
+              "count": 12
+            }
+          ],
+          "upgrade": {
+            "id": "T4_RUNE",
+            "count": 384
+          }
+        },
+        {
+          "enchantment": 2,
+          "focus": 5252,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_PLANKS_LEVEL2",
+              "count": 20
+            },
+            {
+              "id": "T4_METALBAR_LEVEL2",
+              "count": 12
+            }
+          ],
+          "upgrade": {
+            "id": "T4_SOUL",
+            "count": 384
+          }
+        },
+        {
+          "enchantment": 3,
+          "focus": 9191,
+          "amountCrafted": 1,
+          "silver": 0,
+          "resources": [
+            {
+              "id": "T4_PLANKS_LEVEL3",
+              "count": 20
+            },
+            {
+              "id": "T4_METALBAR_LEVEL3",
+              "count": 12
+            }
+          ],
+          "upgrade": {
+            "id": "T4_RELIC",
+            "count": 384
+          }
+        }
+      ]
+    }
+  ]
+}

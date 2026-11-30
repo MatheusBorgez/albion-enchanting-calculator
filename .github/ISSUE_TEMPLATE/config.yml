@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Dúvida sobre as taxas ou as fontes
+    url: https://github.com/MatheusBorgez/albion-enchanting-calculator/blob/main/README.md
+    about: A fórmula, as taxas e os créditos dos dados estão no README.

@@ -1,0 +1,21 @@
+name: Sync labels
+
+# Aplica .github/labels.yml neste repositório. Não apaga labels que não
+# estejam na lista. Rode à mão depois do merge, ou de novo quando a lista mudar.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: EndBug/label-sync@v2
+        with:
+          config-file: .github/labels.yml
+          token: ${{ secrets.GITHUB_TOKEN }}
+          delete-other-labels: false
