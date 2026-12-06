@@ -15,7 +15,7 @@
     "@albion/core": "0.1.2",
     "@google-cloud/firestore": "^9.4.1",
     "express": "^4.21.2",
-    "ioredis": "^5.8.2"
+    "ioredis": "^6.1.1"
   },
   "devDependencies": {
     "@types/express": "^4.17.21",
