@@ -2,6 +2,14 @@
 
 O projeto é um portfólio público. Forks são bem-vindos. A licença é MIT. O Albion Online e os dados do jogo pertencem à Sandbox Interactive. Este repositório não é afiliado a ela.
 
+## Segurança das contribuições
+
+Pull request de fork roda o CI com token só de leitura. Nenhum secret do repositório entra nesse job. Workflow disparado por fork não roda sozinho: em Settings → Actions → General, a aprovação de quem mantém precisa estar ligada para colaboradores de fora.
+
+Deploy da API e do Pages só acontece neste repositório (`MatheusBorgez/albion-enchanting-calculator`), na `main`, por quem mantém. O Cloud Run é `workflow_dispatch` no environment `production`. O Pages usa o environment `github-pages`. Não coloque secret de GCP num workflow que rode em `pull_request`.
+
+Vulnerabilidade se reporta em privado. O caminho está no `SECURITY.md`.
+
 ## Branches
 
 A `main` é a linha estável. Ela deve ficar protegida no GitHub (Settings → Rules → Rulesets, ou Branch protection rules):

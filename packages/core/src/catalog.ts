@@ -211,6 +211,42 @@ export function listOutputItems(): CatalogItemOption[] {
   return options;
 }
 
+const ENCHANT_LEVELS = [1, 2, 3, 4] as const;
+
+let allowedPriceItemIds: Set<string> | undefined;
+
+function priceItemAllowlist(): Set<string> {
+  if (allowedPriceItemIds) {
+    return allowedPriceItemIds;
+  }
+  const ids = new Set<string>();
+  const enchantableBases = new Set<string>();
+  for (const action of CRAFT_ACTIONS) {
+    ids.add(action.outputItemId);
+    if (action.enchantment > 0) {
+      enchantableBases.add(action.baseItemId);
+    }
+    for (const material of action.materials) {
+      ids.add(material.itemId);
+    }
+  }
+  for (const baseId of enchantableBases) {
+    for (const level of ENCHANT_LEVELS) {
+      ids.add(`${baseId}@${level}`);
+    }
+  }
+  allowedPriceItemIds = ids;
+  return ids;
+}
+
+/**
+ * Id de mercado presente no catálogo. Item que já tem encantamento no
+ * catálogo também aceita o sufixo @1, @2, @3 ou @4.
+ */
+export function isAllowedPriceItemId(itemId: string): boolean {
+  return priceItemAllowlist().has(itemId);
+}
+
 export const CATALOG_SOURCE = {
   items: catalogJson.source,
   names: catalogJson.formattedNames,

@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  // A API fala com o Firestore pelo Admin SDK, com a conta de serviço do
+  // Cloud Run. O Admin SDK não passa por estas regras.
+  // Cliente web, mobile e a regra padrão do console ficam bloqueados.
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,6 +1,7 @@
 import { regionById, type RegionId } from "@albion/core";
 import { CITIES } from "@albion/core";
 import type { CacheStore } from "../cache/store.js";
+import { UpstreamError } from "../errors.js";
 import type { MarketClient, MarketHistoryRow, MarketPriceRow } from "./types.js";
 
 const LOCATIONS = CITIES.map((city) => city.apiName).join(",");
@@ -117,23 +118,39 @@ export class AodpMarketClient implements MarketClient {
   }
 
   private async fetchJson(url: string): Promise<string> {
-    const response = await fetch(url, {
-      headers: {
-        Accept: "application/json",
-        "Accept-Encoding": "gzip",
-        "User-Agent": "albion-enchanting-calculator/0.1",
-      },
-      signal: AbortSignal.timeout(this.timeoutMs),
-    });
-    const text = await response.text();
-    if (!response.ok) {
-      throw new Error(`AODP respondeu ${response.status}: ${text.slice(0, 180)}`);
+    try {
+      const response = await fetch(url, {
+        headers: {
+          Accept: "application/json",
+          "Accept-Encoding": "gzip",
+          "User-Agent": "albion-enchanting-calculator/0.1",
+        },
+        signal: AbortSignal.timeout(this.timeoutMs),
+      });
+      const text = await response.text();
+      if (!response.ok) {
+        console.error(`AODP respondeu ${response.status}: ${text.slice(0, 180)}`);
+        throw new UpstreamError();
+      }
+      let parsed: unknown;
+      try {
+        parsed = JSON.parse(text);
+      } catch (error) {
+        console.error("AODP devolveu JSON inválido", error);
+        throw new UpstreamError();
+      }
+      if (!Array.isArray(parsed)) {
+        console.error(`AODP devolveu um corpo inesperado: ${text.slice(0, 180)}`);
+        throw new UpstreamError();
+      }
+      return JSON.stringify(parsed);
+    } catch (error) {
+      if (error instanceof UpstreamError) {
+        throw error;
+      }
+      console.error("Falha ao consultar o AODP", error);
+      throw new UpstreamError();
     }
-    const parsed: unknown = JSON.parse(text);
-    if (!Array.isArray(parsed)) {
-      throw new Error(`AODP devolveu um corpo inesperado: ${text.slice(0, 180)}`);
-    }
-    return JSON.stringify(parsed);
   }
 }
 

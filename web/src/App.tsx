@@ -90,7 +90,10 @@ export function App() {
   return (
     <div className="wrap">
       <header>
-        <h1>Lucro de crafting no Albion</h1>
+        <div className="brand">
+          <img src={`${import.meta.env.BASE_URL}logo.png`} alt="" width={40} height={40} />
+          <h1>Lucro de crafting no Albion</h1>
+        </div>
         <p>
           Compara o que sobra ao vender o item com o custo dos materiais, o imposto do mercado e a
           taxa da estação. Os preços vêm do Albion Online Data Project. Não é um projeto da Sandbox
