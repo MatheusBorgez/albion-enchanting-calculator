@@ -135,15 +135,16 @@ Variable:
 | Variable | Uso |
 | --- | --- |
 | `GCP_PROJECT_ID` | Projeto que já existe |
+| `GCP_RUNTIME_SERVICE_ACCOUNT` | Opcional. Conta em que o Cloud Run roda o serviço. Sem ela, o padrão é `albion-api@PROJECT_ID.iam.gserviceaccount.com` |
 | `API_PUBLIC_URL` | Só para o build do Pages, depois que o serviço existir |
 
-Na hora de disparar, dá para informar o nome do serviço (padrão `albion-enchanting-api`) e a região (padrão `us-central1`). O deploy usa `--min-instances=0`, porta 8080 e `CACHE_DRIVER=firestore`.
+Na hora de disparar, dá para informar o nome do serviço (padrão `albion-enchanting-api`) e a região (padrão `us-central1`). O deploy passa `--service-account` (a variable acima, ou `albion-api@PROJECT_ID.iam.gserviceaccount.com`), `--min-instances=0`, porta 8080 e `CACHE_DRIVER=firestore`.
 
 Antes de rodar, no projeto que você criar por conta própria:
 
 1. Ative Cloud Run, Cloud Build, Artifact Registry e Firestore no modo Native.
-2. Crie um pool de Workload Identity restrito a este repositório e deixe a conta de serviço assumir o deploy (`roles/run.admin`, `roles/iam.serviceAccountUser` e o que o Cloud Build pedir para enviar a imagem).
-3. A conta em que o Cloud Run executa o serviço precisa ler e gravar a coleção `market_prices`.
+2. Crie a conta de runtime `albion-api@PROJECT_ID.iam.gserviceaccount.com` (ou outra, e grave o e-mail em `GCP_RUNTIME_SERVICE_ACCOUNT`). Ela precisa de `roles/datastore.user` e `roles/logging.logWriter` para ler e gravar a coleção `market_prices` e escrever log.
+3. Crie um pool de Workload Identity restrito a este repositório. A conta de deploy precisa de `roles/run.admin`, de `roles/iam.serviceAccountUser` nessa conta de runtime (senão o `gcloud run deploy` falha com `iam.serviceaccounts.actAs` na conta padrão do Compute Engine) e do que o Cloud Build pedir para enviar a imagem.
 
 Nada disso é feito por este repositório.
 

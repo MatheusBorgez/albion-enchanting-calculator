@@ -12,10 +12,18 @@ name: Deploy API to Cloud Run
 #     github-deploy@PROJECT_ID.iam.gserviceaccount.com
 # Variable obrigatória:
 #   GCP_PROJECT_ID
-# A conta de serviço precisa de roles/run.admin e roles/iam.serviceAccountUser
-# no projeto, além de permissão para enviar builds (roles/cloudbuild.builds.editor
-# e roles/artifactregistry.writer, ou o papel que o Cloud Run source deploy
-# pedir na primeira execução). O serviço sobe com min-instances=0.
+# Variable opcional:
+#   GCP_RUNTIME_SERVICE_ACCOUNT
+#     conta em que o serviço roda. Sem ela, o padrão é
+#     albion-api@PROJECT_ID.iam.gserviceaccount.com
+# A conta de deploy precisa de roles/run.admin no projeto, de
+# roles/iam.serviceAccountUser na conta de runtime (actAs) e de permissão
+# para enviar builds (roles/cloudbuild.builds.editor e
+# roles/artifactregistry.writer, ou o papel que o Cloud Run source deploy
+# pedir na primeira execução). A conta de runtime precisa de
+# roles/datastore.user e roles/logging.logWriter. Sem --service-account o
+# deploy tenta a conta padrão do Compute Engine e falha com
+# iam.serviceaccounts.actAs. O serviço sobe com min-instances=0.
 
 on:
   workflow_dispatch:
@@ -78,6 +86,7 @@ jobs:
             --project "${{ vars.GCP_PROJECT_ID }}" \
             --region "${{ inputs.region }}" \
             --source . \
+            --service-account "${{ vars.GCP_RUNTIME_SERVICE_ACCOUNT || format('albion-api@{0}.iam.gserviceaccount.com', vars.GCP_PROJECT_ID) }}" \
             --min-instances 0 \
             --max-instances 2 \
             --cpu 1 \
