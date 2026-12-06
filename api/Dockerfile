@@ -1,6 +1,6 @@
 # Imagem da API. O contexto de build é a raiz do monorepo,
 # porque o serviço depende de packages/core.
-FROM node:22-bookworm-slim AS build
+FROM node:26-bookworm-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY packages/core/package.json packages/core/package.json
@@ -12,7 +12,7 @@ COPY api api
 RUN npm run build -w @albion/core && npm run build -w @albion/api
 RUN npm prune --omit=dev
 
-FROM node:22-bookworm-slim
+FROM node:26-bookworm-slim
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=build /app /app
