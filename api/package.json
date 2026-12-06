@@ -1,6 +1,6 @@
 {
   "name": "@albion/api",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "API do calculador de lucro de crafting do Albion Online.",
@@ -12,7 +12,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@albion/core": "0.1.0",
+    "@albion/core": "0.1.1",
     "@google-cloud/firestore": "^7.11.0",
     "express": "^4.21.2",
     "ioredis": "^5.8.2"
