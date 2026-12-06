@@ -1,10 +1,30 @@
+<p align="center">
+  <img src="docs/assets/logo.png" alt="Bigorna, martelo, moeda de ouro e seta de lucro" width="160" />
+</p>
+
 # Albion enchanting calculator
+
+👉 **[Acessar a calculadora](https://matheusborgez.github.io/albion-enchanting-calculator/)**
+
+[![CI](https://github.com/MatheusBorgez/albion-enchanting-calculator/actions/workflows/ci.yml/badge.svg)](https://github.com/MatheusBorgez/albion-enchanting-calculator/actions/workflows/ci.yml)
+[![Pages](https://github.com/MatheusBorgez/albion-enchanting-calculator/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/MatheusBorgez/albion-enchanting-calculator/actions/workflows/deploy-pages.yml)
+[![versão](https://img.shields.io/github/v/release/MatheusBorgez/albion-enchanting-calculator)](https://github.com/MatheusBorgez/albion-enchanting-calculator/releases)
+[![licença MIT](https://img.shields.io/github/license/MatheusBorgez/albion-enchanting-calculator)](LICENSE)
+[![site no ar](https://img.shields.io/badge/site-no_ar-2ea44f)](https://matheusborgez.github.io/albion-enchanting-calculator/)
+
+Calcula o lucro de craft e de encantamento e mostra a melhor cidade para vender. Os preços e o volume do dia vêm do [Albion Online Data Project](https://www.albion-online-data.com/). A API pública está em `https://albion-enchanting-api-rk24fvompa-uc.a.run.app` ([/api/health](https://albion-enchanting-api-rk24fvompa-uc.a.run.app/api/health)).
+
+Não é afiliado à Sandbox Interactive nem ao Albion Online.
+
+## Como usar
+
+1. Abra a [calculadora](https://matheusborgez.github.io/albion-enchanting-calculator/).
+2. Os preços saem da API pública. Saúde do serviço: [/api/health](https://albion-enchanting-api-rk24fvompa-uc.a.run.app/api/health).
+3. Na sua máquina: `npm ci`, `npm test` e `npm run dev`. O site fica em `http://127.0.0.1:5173` e a API em `http://127.0.0.1:8080`.
 
 [English](#english)
 
-Calculadora de lucro para crafting e encantamento no Albion Online. Projeto pessoal de portfólio, público e fácil de forkear, pensado para custar quase nada na GCP: a API escala a zero no Cloud Run e o site é estático no GitHub Pages.
-
-Não é afiliado à Sandbox Interactive nem ao Albion Online.
+Projeto pessoal de portfólio, público e fácil de forkear, pensado para custar quase nada na GCP: a API escala a zero no Cloud Run e o site é estático no GitHub Pages.
 
 ## O que faz
 
@@ -105,15 +125,17 @@ docker compose up --build
 
 - Site: `http://127.0.0.1:8081`
 - API: `http://127.0.0.1:8080/api/health`
-- Redis: porta 6379, usado pela API do compose
+- Redis: só na rede interna do compose (`redis:6379`). A porta não é publicada no host.
 
 Para apontar a API a um emulador do Firestore em vez do Redis, suba o emulador você mesmo e use `CACHE_DRIVER=firestore` com `FIRESTORE_EMULATOR_HOST=127.0.0.1:8086`. O cliente oficial respeita essa variável. Este repositório não sobe projeto nenhum na GCP.
 
 ## Deploy
 
+Os dois deploys só rodam na `main` de `MatheusBorgez/albion-enchanting-calculator`. Fork não publica. Quem dispara é quem mantém o repositório.
+
 ### Site no GitHub Pages
 
-O workflow `.github/workflows/deploy-pages.yml` publica `web/dist` em push na `main` (quando o site ou o core mudam) e também por `workflow_dispatch`.
+O workflow `.github/workflows/deploy-pages.yml` publica `web/dist` em push na `main` (quando o site ou o core mudam) e também por `workflow_dispatch`. O job de publicação usa o environment `github-pages`.
 
 No repositório, em Settings → Pages, a origem precisa ser **GitHub Actions**. Opcional: a variable `API_PUBLIC_URL` com a URL pública do Cloud Run, sem barra no fim. Sem ela, a página abre e a pessoa cola a URL da API no campo do topo. Ela fica salva no navegador.
 
@@ -121,7 +143,9 @@ O `base` do Vite é `/<nome-do-repositorio>/`, que é o caminho de um site de pr
 
 ### API no Cloud Run
 
-O workflow `.github/workflows/deploy-cloud-run.yml` é **manual** (`workflow_dispatch`). Ele não roda em push e não cria recurso nenhum sozinho. O primeiro passo falha se a configuração abaixo não existir.
+O workflow `.github/workflows/deploy-cloud-run.yml` é **manual** (`workflow_dispatch`) e usa o environment `production`. Ele não roda em push e não cria recurso nenhum sozinho. O primeiro passo falha se a configuração abaixo não existir. Um deploy em andamento segura o próximo (`concurrency` no grupo `cloud-run-production`).
+
+Guarde os secrets no environment `production`, não soltos no repositório.
 
 Secrets:
 
@@ -130,23 +154,38 @@ Secrets:
 | `GCP_WORKLOAD_IDENTITY_PROVIDER` | `projects/123/locations/global/workloadIdentityPools/github/providers/github` |
 | `GCP_SERVICE_ACCOUNT` | `github-deploy@PROJECT_ID.iam.gserviceaccount.com` |
 
-Variable:
+Variables:
 
 | Variable | Uso |
 | --- | --- |
-| `GCP_PROJECT_ID` | Projeto que já existe |
-| `GCP_RUNTIME_SERVICE_ACCOUNT` | Opcional. Conta em que o Cloud Run roda o serviço. Sem ela, o padrão é `albion-api@PROJECT_ID.iam.gserviceaccount.com` |
-| `API_PUBLIC_URL` | Só para o build do Pages, depois que o serviço existir |
+| `GCP_PROJECT_ID` | Projeto que já existe. Obrigatória. |
+| `GCP_BUILD_SERVICE_ACCOUNT` | Opcional. E-mail da conta que executa o Cloud Build. O padrão é `albion-build@GCP_PROJECT_ID.iam.gserviceaccount.com`. |
+| `GCP_RUNTIME_SERVICE_ACCOUNT` | Opcional. E-mail da conta em que o serviço roda. O padrão é `albion-api@GCP_PROJECT_ID.iam.gserviceaccount.com`. |
+| `API_PUBLIC_URL` | Só para o build do Pages, depois que o serviço existir. |
 
-Na hora de disparar, dá para informar o nome do serviço (padrão `albion-enchanting-api`) e a região (padrão `us-central1`). O deploy passa `--service-account` (a variable acima, ou `albion-api@PROJECT_ID.iam.gserviceaccount.com`), `--min-instances=0`, porta 8080 e `CACHE_DRIVER=firestore`.
+Na hora de disparar, dá para informar o nome do serviço (padrão `albion-enchanting-api`) e a região (padrão `us-central1`). O deploy usa `--source`, `--min-instances=0`, `--max-instances=2`, porta 8080, `CACHE_DRIVER=firestore` e `CORS_ORIGIN=https://matheusborgez.github.io`.
+
+O build não usa a conta padrão do Compute Engine. A flag é `--build-service-account projects/PROJECT_ID/serviceAccounts/albion-build@PROJECT_ID.iam.gserviceaccount.com`. A revisão roda como `albion-api`. Sem `--service-account` o deploy tenta a conta padrão do Compute Engine e falha com `iam.serviceaccounts.actAs`.
 
 Antes de rodar, no projeto que você criar por conta própria:
 
 1. Ative Cloud Run, Cloud Build, Artifact Registry e Firestore no modo Native.
-2. Crie a conta de runtime `albion-api@PROJECT_ID.iam.gserviceaccount.com` (ou outra, e grave o e-mail em `GCP_RUNTIME_SERVICE_ACCOUNT`). Ela precisa de `roles/datastore.user` e `roles/logging.logWriter` para ler e gravar a coleção `market_prices` e escrever log.
-3. Crie um pool de Workload Identity restrito a este repositório. A conta de deploy precisa de `roles/run.admin`, de `roles/iam.serviceAccountUser` nessa conta de runtime (senão o `gcloud run deploy` falha com `iam.serviceaccounts.actAs` na conta padrão do Compute Engine) e do que o Cloud Build pedir para enviar a imagem.
+2. Crie a conta de runtime `albion-api@PROJECT_ID.iam.gserviceaccount.com` (ou outra, e grave o e-mail em `GCP_RUNTIME_SERVICE_ACCOUNT`). Ela precisa de `roles/datastore.user` e `roles/logging.logWriter`.
+3. Crie a conta `albion-build` e dê a ela `roles/run.builder`. É ela que monta a imagem. Sem `--build-service-account` o build usa a conta padrão do Compute Engine.
+4. Crie um pool de Workload Identity restrito a este repositório. A conta de deploy precisa de `roles/run.admin` e de `roles/iam.serviceAccountUser` em `albion-build` e em `albion-api`. Sem o actAs na conta de runtime, o deploy falha com `iam.serviceaccounts.actAs`.
+5. Publique `firestore.rules` (`allow read, write: if false`). A API usa o Admin SDK com a conta de serviço e não passa por essas regras. Cliente web e mobile ficam sem acesso direto.
 
 Nada disso é feito por este repositório.
+
+## Segurança
+
+- CI de pull request, inclusive de fork, usa token só de leitura e não recebe secret. Em Settings → Actions → General, deixe a aprovação de quem mantém obrigatória para workflow vindo de fork.
+- Em produção a API exige `CORS_ORIGIN` (lista separada por vírgula). `*` é recusado. Fora de produção, sem a variável, só origens de localhost são aceitas. O compose define `http://localhost:8081` e `http://127.0.0.1:8081`.
+- `/api/prices` só aceita id do catálogo (e `@1` a `@4` quando o item tem encantamento), no máximo 20, e a região `west`, `europe` ou `east`.
+- Cada IP tem um limite em memória (padrão 60 pedidos por minuto; `/api/health` fica de fora). No Cloud Run o `trust proxy` é de 1 hop, o que o proxy acrescenta no `X-Forwarded-For`.
+- Erro de upstream volta genérico. O corpo da resposta do Data Project fica só no log.
+- O site no compose sobe com `nginxinc/nginx-unprivileged` na porta 8080, sem root.
+- Reporte de vulnerabilidade: `SECURITY.md`, pelo aviso privado do GitHub.
 
 ## Como forkear
 
@@ -176,10 +215,10 @@ Transporte, Black Market, taxa de distância do Smuggler, qualidade acima de Nor
 
 ## Versões
 
-A versão atual é **0.1.0** ([SemVer](https://semver.org/lang/pt-BR/)). O histórico fica no `CHANGELOG.md`. Commits na `main` seguem [Conventional Commits](https://www.conventionalcommits.org/). O workflow `Release` usa o [release-please](https://github.com/googleapis/release-please) para abrir o PR da próxima versão, criar a tag `vX.Y.Z` e o GitHub Release. Não há publicação no npm.
+A versão atual é **0.1.1** ([SemVer](https://semver.org/lang/pt-BR/)). O histórico fica no `CHANGELOG.md`. Commits na `main` seguem [Conventional Commits](https://www.conventionalcommits.org/). O workflow `Release` usa o [release-please](https://github.com/googleapis/release-please) para abrir o PR da próxima versão, criar a tag `vX.Y.Z` e o GitHub Release. Não há publicação no npm.
 
 Enquanto for `0.x`: `fix` sobe o patch, `feat` sobe o minor, e uma quebra também sobe o minor. A `1.0.0` é explícita. O detalhe do bootstrap da 0.1.0, da proteção da `main` e das labels está no `CONTRIBUTING.md`.
 
 ## English
 
-Personal, public, fork-friendly profit calculator for Albion Online crafting and enchanting. `packages/core` holds the pure formula and the recipe subset. `api/` is a Node service aimed at Cloud Run scale-to-zero. `web/` is a Vite React app aimed at GitHub Pages. Prices come from the Albion Online Data Project; recipes come from ao-bin-dumps. Cache is an interface: memory, Redis, or Firestore. `docker compose up --build` runs the API, the site and Redis. The Cloud Run workflow is manual and creates no cloud resources. Version 0.1.0 follows SemVer and Conventional Commits; release-please opens the next release PR and tags it. See the sections above for the formula, the cited rates, and the required GitHub secrets.
+Live app: https://matheusborgez.github.io/albion-enchanting-calculator/. Public API: https://albion-enchanting-api-rk24fvompa-uc.a.run.app (`/api/health`). Personal, public, fork-friendly profit calculator for Albion Online crafting and enchanting. `packages/core` holds the pure formula and the recipe subset. `api/` is a Node service aimed at Cloud Run scale-to-zero. `web/` is a Vite React app aimed at GitHub Pages. Prices come from the Albion Online Data Project; recipes come from ao-bin-dumps. Cache is an interface: memory, Redis, or Firestore. `docker compose up --build` runs the API, the site and Redis on the internal network only. The Cloud Run workflow is manual, limited to this repository's `main`, uses the `production` environment, and builds with the `albion-build` service account instead of the Compute Engine default. Optional variables: `GCP_BUILD_SERVICE_ACCOUNT` and `GCP_RUNTIME_SERVICE_ACCOUNT`. `firestore.rules` denies all client access; the API uses the server service account. Fork pull requests run CI with a read-only token and no secrets. Version 0.1.1 follows SemVer and Conventional Commits; release-please opens the next release PR and tags it. See the sections above for the formula, the cited rates, and the required GitHub secrets. Report vulnerabilities privately, as described in `SECURITY.md`.
