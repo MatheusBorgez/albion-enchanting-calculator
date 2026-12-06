@@ -19,7 +19,7 @@
     "dev": "npm run build -w @albion/core && concurrently -n api,web -c blue,green \"npm run dev -w @albion/api\" \"npm run dev -w @albion/web\""
   },
   "devDependencies": {
-    "@commitlint/cli": "^19.6.1",
+    "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^19.6.0",
     "@eslint/js": "^9.17.0",
     "concurrently": "^9.1.2",
