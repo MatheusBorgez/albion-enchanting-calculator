@@ -11,6 +11,13 @@ Enquanto a versão for `0.x`:
 
 Os pacotes do monorepo (`albion-enchanting-calculator`, `@albion/core`, `@albion/api`, `@albion/web`) compartilham o mesmo número. Nenhum deles é publicado no npm.
 
+## [0.1.2](https://github.com/MatheusBorgez/albion-enchanting-calculator/compare/v0.1.1...v0.1.2) (2026-12-06)
+
+
+### Bug Fixes
+
+* endurece CI, API e deploy contra contribuições externas ([#9](https://github.com/MatheusBorgez/albion-enchanting-calculator/issues/9)) ([24205cd](https://github.com/MatheusBorgez/albion-enchanting-calculator/commit/24205cdc43deb853b8f63b4c9e2263c9f27a48f4))
+
 ## [0.1.1](https://github.com/MatheusBorgez/albion-enchanting-calculator/compare/v0.1.0...v0.1.1) (2026-12-06)
 
 
