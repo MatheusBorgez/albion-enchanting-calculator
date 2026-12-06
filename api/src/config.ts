@@ -12,6 +12,8 @@ export interface AppConfig {
   aodpTimeoutMs: number;
   defaultStationFee: number;
   economy: EconomyConfig;
+  rateLimitWindowMs: number;
+  rateLimitMax: number;
 }
 
 function numberFromEnv(name: string, fallback: number): number {
@@ -71,5 +73,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     aodpTimeoutMs: numberFromEnv("AODP_TIMEOUT_MS", 15_000),
     defaultStationFee: numberFromEnv("DEFAULT_STATION_FEE", 500),
     economy: economyFromEnv(),
+    rateLimitWindowMs: numberFromEnv("RATE_LIMIT_WINDOW_MS", 60_000),
+    rateLimitMax: numberFromEnv("RATE_LIMIT_MAX", 60),
   };
 }

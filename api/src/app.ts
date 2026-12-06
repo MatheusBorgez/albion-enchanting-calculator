@@ -4,6 +4,7 @@ import {
   CITIES,
   DEFAULT_ECONOMY,
   REGIONS,
+  isAllowedPriceItemId,
   listCraftActions,
   listOutputItems,
   parseCity,
@@ -12,39 +13,42 @@ import {
   type EconomyConfig,
   type RegionId,
 } from "@albion/core";
+import { HttpError, UpstreamError } from "./errors.js";
 import { rowsToPriceBook, rowsToVolumeBook } from "./market/map.js";
 import type { MarketClient } from "./market/types.js";
+import {
+  corsMiddleware,
+  rateLimit,
+  rejectOversizedRequest,
+  resolveCorsOrigins,
+  securityHeaders,
+  type RateLimitOptions,
+} from "./security.js";
 
 export interface AppDependencies {
   market: MarketClient;
   economy?: EconomyConfig;
   defaultStationFee?: number;
-}
-
-class HttpError extends Error {
-  constructor(
-    readonly status: number,
-    message: string,
-  ) {
-    super(message);
-  }
+  corsOrigins?: readonly string[];
+  rateLimit?: RateLimitOptions;
 }
 
 export function createApp(deps: AppDependencies): Express {
   const economy = deps.economy ?? DEFAULT_ECONOMY;
   const defaultStationFee = deps.defaultStationFee ?? 500;
+  const corsOrigins = deps.corsOrigins ?? resolveCorsOrigins(process.env);
+  const limit = deps.rateLimit ?? { windowMs: 60_000, max: 60 };
   const app = express();
   app.disable("x-powered-by");
-  app.use((req, res, next) => {
-    res.setHeader("Access-Control-Allow-Origin", process.env.CORS_ORIGIN || "*");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
-    res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
-    if (req.method === "OPTIONS") {
-      res.sendStatus(204);
-      return;
-    }
-    next();
-  });
+  // Cloud Run acrescenta um hop no X-Forwarded-For. Confiar em mais do que
+  // esse hop deixaria o cliente escolher o IP do limite.
+  app.set("trust proxy", 1);
+  app.use(securityHeaders);
+  app.use(rejectOversizedRequest);
+  app.use(rateLimit(limit));
+  app.use(corsMiddleware(corsOrigins));
+  app.use(express.json({ limit: "16kb" }));
+  app.use(express.urlencoded({ extended: false, limit: "16kb" }));
 
   app.get("/api/health", (_req, res) => {
     res.json({ ok: true });
@@ -149,7 +153,8 @@ export function createApp(deps: AppDependencies): Express {
           const history = await deps.market.getHistory(region, outputIds, quality);
           volumes = rowsToVolumeBook(history);
         } catch (error) {
-          volumeWarning = error instanceof Error ? error.message : "Volume diário indisponível.";
+          console.error(error);
+          volumeWarning = "Volume diário indisponível.";
         }
       }
       const ranked = quoteActions(actions, prices, volumes, {
@@ -179,10 +184,16 @@ export function createApp(deps: AppDependencies): Express {
       res.status(error.status).json({ error: error.message });
       return;
     }
-    const message = error instanceof Error ? error.message : "Erro interno";
     console.error(error);
-    const status = message.startsWith("AODP") ? 502 : 500;
-    res.status(status).json({ error: message });
+    if (error instanceof UpstreamError) {
+      res.status(502).json({ error: "Mercado indisponível." });
+      return;
+    }
+    if (httpStatus(error) === 413) {
+      res.status(413).json({ error: "Pedido grande demais." });
+      return;
+    }
+    res.status(500).json({ error: "Erro interno." });
   });
 
   return app;
@@ -274,16 +285,33 @@ function readKind(value: unknown): "craft" | "enchant" | "all" {
   throw new HttpError(400, "Tipo inválido. Use craft, enchant ou all.");
 }
 
+const ITEM_ID = /^[A-Za-z0-9_]+(?:@[1-4])?$/;
+
 function readItemIds(value: unknown): string[] {
   if (typeof value !== "string" || value.trim().length === 0) {
     throw new HttpError(400, "Informe items com um ou mais ids separados por vírgula.");
   }
-  if (!/^[A-Za-z0-9_@,]+$/.test(value)) {
-    throw new HttpError(400, "Id de item inválido.");
+  if (value.length > 2000) {
+    throw new HttpError(400, "Lista de itens grande demais.");
   }
   const itemIds = [...new Set(value.split(",").map((item) => item.trim()).filter(Boolean))];
   if (itemIds.length === 0 || itemIds.length > 20) {
     throw new HttpError(400, "Consulte de 1 a 20 itens por vez.");
   }
+  for (const itemId of itemIds) {
+    if (!ITEM_ID.test(itemId) || !isAllowedPriceItemId(itemId)) {
+      throw new HttpError(400, "Id de item fora do catálogo.");
+    }
+  }
   return itemIds;
+}
+
+function httpStatus(error: unknown): number | undefined {
+  if (typeof error === "object" && error !== null && "status" in error) {
+    const status = (error as { status: unknown }).status;
+    if (typeof status === "number") {
+      return status;
+    }
+  }
+  return undefined;
 }

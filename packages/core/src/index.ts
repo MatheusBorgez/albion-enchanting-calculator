@@ -27,7 +27,13 @@ export type { CityId, RegionId } from "./cities.js";
 
 export { equipmentMarketId, formatPercent, formatSilver, marketItemId } from "./items.js";
 
-export { CATALOG_SOURCE, CRAFT_ACTIONS, listCraftActions, listOutputItems } from "./catalog.js";
+export {
+  CATALOG_SOURCE,
+  CRAFT_ACTIONS,
+  isAllowedPriceItemId,
+  listCraftActions,
+  listOutputItems,
+} from "./catalog.js";
 export type { ActionMaterial, CatalogItemOption, CraftAction, LocalizedName } from "./catalog.js";
 
 export { calculateProfit, effectiveMaterialCount, exactMaterialCost } from "./profit.js";
