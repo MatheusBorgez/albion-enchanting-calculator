@@ -11,6 +11,13 @@ Enquanto a versão for `0.x`:
 
 Os pacotes do monorepo (`albion-enchanting-calculator`, `@albion/core`, `@albion/api`, `@albion/web`) compartilham o mesmo número. Nenhum deles é publicado no npm.
 
+## [0.1.1](https://github.com/MatheusBorgez/albion-enchanting-calculator/compare/v0.1.0...v0.1.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* **deploy:** rodar API com a service account albion-api ([#3](https://github.com/MatheusBorgez/albion-enchanting-calculator/issues/3)) ([323b14f](https://github.com/MatheusBorgez/albion-enchanting-calculator/commit/323b14f657e8bb1741365ba8da91687f400c7a21))
+
 ## [0.1.0] - 2026-11-30
 
 Primeira versão pública da calculadora de lucro de crafting e encantamento.
