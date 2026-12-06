@@ -15,7 +15,7 @@ name: Release
 # para o bot abrir o PR de bootstrap e os PRs de release.
 # O workflow usa o GITHUB_TOKEN. Ele não dispara outros workflows, então os
 # checks do PR de release não rodam sozinhos. Para isso, troque
-# secrets.GITHUB_TOKEN no passo do release-please por um PAT guardado no
+# github.token no passo do release-please por um PAT guardado no
 # secret RELEASE_PLEASE_TOKEN (contents e pull requests neste repositório).
 
 on:
@@ -23,29 +23,36 @@ on:
     branches: [main]
 
 permissions:
-  contents: write
-  pull-requests: write
-  issues: write
+  contents: read
 
 jobs:
   release:
-    if: github.event.repository.fork == false
+    if: github.event.repository.fork == false && github.repository == 'MatheusBorgez/albion-enchanting-calculator'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
 
       - name: Publicar v0.1.0 se a tag ainda não existe
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TARGET_SHA: ${{ github.sha }}
         run: |
-          if gh release view v0.1.0 --repo "${{ github.repository }}" >/dev/null 2>&1; then
+          if ! printf '%s' "$TARGET_SHA" | grep -Eq '^[0-9a-f]{40}$'; then
+            echo "SHA do commit inválido."
+            exit 1
+          fi
+          if gh release view v0.1.0 --repo "$GH_REPO" >/dev/null 2>&1; then
             echo "A release v0.1.0 já existe."
           else
             gh release create v0.1.0 \
-              --repo "${{ github.repository }}" \
-              --target "${{ github.sha }}" \
+              --repo "$GH_REPO" \
+              --target "$TARGET_SHA" \
               --title "v0.1.0" \
               --notes-file CHANGELOG.md
           fi
@@ -63,9 +70,15 @@ jobs:
       - name: Abrir PR para fixar o bootstrap-sha
         if: steps.gate.outputs.ready != 'true'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BOOTSTRAP_SHA: ${{ github.sha }}
         run: |
-          count=$(gh pr list --repo "${{ github.repository }}" --head chore/release-please-bootstrap --state open --json number --jq 'length')
+          if ! printf '%s' "$BOOTSTRAP_SHA" | grep -Eq '^[0-9a-f]{40}$'; then
+            echo "SHA do commit inválido."
+            exit 1
+          fi
+          count=$(gh pr list --repo "$GH_REPO" --head chore/release-please-bootstrap --state open --json number --jq 'length')
           if [ "$count" != "0" ]; then
             echo "Já existe um PR de bootstrap aberto."
             exit 0
@@ -73,20 +86,30 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B chore/release-please-bootstrap
-          node --input-type=module -e "import fs from 'node:fs'; const p='release-please-config.json'; const c=JSON.parse(fs.readFileSync(p,'utf8')); c['bootstrap-sha']='${{ github.sha }}'; fs.writeFileSync(p, JSON.stringify(c, null, 2) + '\n');"
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          const sha = process.env.BOOTSTRAP_SHA ?? "";
+          if (!/^[0-9a-f]{40}$/.test(sha)) {
+            process.exit(1);
+          }
+          const path = "release-please-config.json";
+          const config = JSON.parse(fs.readFileSync(path, "utf8"));
+          config["bootstrap-sha"] = sha;
+          fs.writeFileSync(path, JSON.stringify(config, null, 2) + "\n");
+          NODE
           git add release-please-config.json
           git commit -m "chore: fixar bootstrap-sha do release-please"
           git push --force origin HEAD:chore/release-please-bootstrap
           gh pr create \
-            --repo "${{ github.repository }}" \
+            --repo "$GH_REPO" \
             --base main \
             --head chore/release-please-bootstrap \
             --title "chore: fixar bootstrap-sha do release-please" \
             --body "Grava o commit da v0.1.0 como bootstrap-sha para o release-please não reler o histórico dessa versão. Não muda código de produto."
 
-      - uses: googleapis/release-please-action@v4
+      - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4.4.1
         if: steps.gate.outputs.ready == 'true'
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ github.token }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
